@@ -2,7 +2,7 @@
 
 termata prints a rotation of Waitematā / OS themed banners & sysinfo when you log in. Based on archey / bsdinfo, it works best on FreeBSD right now as it prints zfs info, can adapt it to work better on MacOS & Linux in future.
 
-![Hauraki Gulf terminal prompt](images/gulf.svg)
+![Koru (fern) prompt with sysinfo](images/koru.svg)
 
 There are eight pictures:
 
