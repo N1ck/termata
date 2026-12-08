@@ -3,7 +3,8 @@
 // need no root, and say nothing about a source that is missing: a Mac has no pools
 // and no /boot/lua, and those lines and pieces simply drop out. Standard library only.
 //
-// MASTHEAD_PIECE picks a piece by name (see pieces in pieces.go); unset, one at random.
+// A piece can be named as the argument (masthead koru) or in MASTHEAD_PIECE; with
+// neither, one is picked at random. The names are in pieces.go.
 // MASTHEAD_LATLON sets the observer for the sky, as "-36.85,174.76" (default Auckland).
 // NO_COLOR turns colour off.
 package main
@@ -301,7 +302,11 @@ func indent(lines []string) []string {
 
 func main() {
 	r := rand.New(rand.NewPCG(uint64(time.Now().UnixNano()), 0x6d617374))
-	p := pick(os.Getenv("MASTHEAD_PIECE"), r)
+	name := os.Getenv("MASTHEAD_PIECE")
+	if len(os.Args) > 1 {
+		name = os.Args[1] // masthead koru
+	}
+	p := pick(name, r)
 	art := p.draw(r)
 	fmt.Println()
 	for _, l := range layout(art, facts(sgr(p.ink)), termWidth()) {

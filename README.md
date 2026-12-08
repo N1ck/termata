@@ -49,16 +49,22 @@ masthead saves the picture's colour to `~/.cache/masthead/ink`, so the prompt ca
 match it. For `/bin/sh`, in `~/.shrc`:
 
 ```sh
-_e=$(printf '\033'); _ink=33
-[ -r ~/.cache/masthead/ink ] && read -r _ink < ~/.cache/masthead/ink
-PS1="\[${_e}[${_ink}m\]\h\[${_e}[0m\] \w \[${_e}[${_ink}m\]›\[${_e}[0m\] "
+_prompt() {
+	_e=$(printf '\033'); _ink=33
+	[ -r ~/.cache/masthead/ink ] && read -r _ink < ~/.cache/masthead/ink
+	PS1="\[${_e}[${_ink}m\]\h\[${_e}[0m\] \w \[${_e}[${_ink}m\]›\[${_e}[0m\] "
+}
+_prompt
+masthead() { command masthead "$@"; _prompt; }
 ```
+
+The `masthead` function recolours the prompt when you run it by hand.
 
 ## Settings
 
 | Variable | Effect |
 |---|---|
-| `MASTHEAD_PIECE` | Always show one picture, by name |
+| `MASTHEAD_PIECE` | Always show one picture, by name. `masthead koru` does the same once. |
 | `MASTHEAD_LATLON` | Where you are, for the sky and moon, e.g. `-36.85,174.76` (Auckland, the default) |
 | `NO_COLOR` | No colour |
 
