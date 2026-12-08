@@ -41,8 +41,9 @@ func drawGulf(r *rand.Rand) []string {
 	land := func(x, y int) bool {
 		return y >= 0 && y < rows && x >= 0 && x < cols && gulfMap[y][x] == '#'
 	}
-	// try windows until one holds a fair mix of land and sea
+	// try windows until one holds a fair mix of land and sea; else keep the closest
 	var x0, y0 int
+	bestX, bestY, bestOff := 0, 0, 2.0
 	for try := 0; try < 200; try++ {
 		x0, y0 = r.IntN(cols-w), r.IntN(rows-h)
 		n := 0
@@ -53,10 +54,16 @@ func drawGulf(r *rand.Rand) []string {
 				}
 			}
 		}
-		if f := float64(n) / (w * h); f > 0.15 && f < 0.55 {
+		f := float64(n) / (w * h)
+		if f > 0.15 && f < 0.55 {
+			bestX, bestY = x0, y0
 			break
 		}
+		if off := math.Abs(f - 0.35); off < bestOff {
+			bestX, bestY, bestOff = x0, y0, off
+		}
 	}
+	x0, y0 = bestX, bestY
 	d := newDots(w, h)
 	for y := 0; y < h; y++ {
 		for x := 0; x < w; x++ {
@@ -89,9 +96,10 @@ func drawGulf(r *rand.Rand) []string {
 		}
 	}
 	km := math.Round(w * gulfDLon * 111.32 * math.Cos(rad(36.6)))
-	out = append(out, "  "+dim()+fmt.Sprintf("Auckland coast · %.2f°S %.2f°E · %.0f km across", -(north+south)/2, (west+east)/2, km)+rst())
+	line := fmt.Sprintf("%.0f km across", km)
 	if len(names) > 0 {
-		out = append(out, "  "+dim()+strings.Join(names, " · ")+rst())
+		line = strings.Join(names, " · ") + " · " + line
 	}
+	out = append(out, "  "+dim()+line+rst())
 	return out
 }

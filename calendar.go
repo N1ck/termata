@@ -20,7 +20,7 @@ func moonAge(t time.Time) float64 {
 }
 
 func drawMoon(*rand.Rand) []string {
-	now := time.Now()
+	now := clock()
 	age := moonAge(now)
 	p := age / synodic
 	k := math.Cos(2 * math.Pi * p)
@@ -67,8 +67,8 @@ func drawMoon(*rand.Rand) []string {
 	}
 	out := d.render("\033[38;2;216;212;200m", "")
 	return append(out, "",
-		"  "+sgr("\033[1m")+name+rst()+dim()+fmt.Sprintf(" · %.0f%% lit", (1-k)/2*100)+rst(),
-		"  "+dim()+"next "+next+rst())
+		"  "+name+dim()+fmt.Sprintf(" · %.0f%%", (1-k)/2*100)+rst(),
+		"  "+dim()+next+rst())
 }
 
 // ---- the year so far, with Auckland's public holidays ------------------------
@@ -154,7 +154,7 @@ func nzHolidays(y int) map[string]string {
 }
 
 func drawYear(*rand.Rand) []string {
-	now := time.Now()
+	now := clock()
 	hol := nzHolidays(now.Year())
 	past, gold := "\033[38;2;214;40;57m", "\033[38;2;242;201;76m"
 	var out []string
@@ -184,9 +184,9 @@ func drawYear(*rand.Rand) []string {
 		out = append(out, strings.TrimRight(b.String(), " "))
 	}
 	yearDays := time.Date(now.Year(), 12, 31, 0, 0, 0, 0, time.Local).YearDay()
-	foot := fmt.Sprintf("  %sday %d of %d · gold: holidays", dim(), now.YearDay(), yearDays)
+	foot := fmt.Sprintf("  %sday %d of %d", dim(), now.YearDay(), yearDays)
 	if next != "" {
-		foot += " · next: " + next
+		foot += " · " + next
 	}
 	return append(out, "", foot+rst())
 }

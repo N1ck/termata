@@ -1,58 +1,32 @@
 # masthead
 
-masthead prints one picture when you log in, with the machine's facts beside it.
-The picture changes at every login. Several are live: the sky overhead right now,
-tonight's moon, and the year so far.
+masthead prints a picture and the machine's stats when you log in. The picture
+changes each time.
 
-```
-                 ,        ,
-                /(        )`
-                \ \___   / |
-                /- _  `-/  '
-               (/\/ \ \   /\            larder
-               / /   | `    \           ────────────────────────────────
-               O O   ) /    |           os      FreeBSD 15.1-RELEASE
-               `-^--'`<     '           up      12 days 4 h
-              (_.)  _  )   /            load    0.42
-               `.___/`    /             jails   6
-                 `-----' /
-    <----.     __ / __   \              memory  ██████▌·········  40%
-    <----|====O)))==) \) /====|         tank    ██████████▍·····  65%
-    <----'    `--' `.__,' \
-                 |        |
-                  \       /       /\
-             ______( (_  / \______/
-           ,'  ,-----'   |
-           `--{__________)
-```
+![FreeBSD's beastie with the stats beside it](images/beastie.svg)
 
-## The pictures
+There are eight pictures:
 
-| Piece | What it shows |
-|---|---|
-| `beastie` | FreeBSD's daemon, in the boot loader's colours |
-| `orb` | the FreeBSD orb, as the boot loader draws it |
-| `koru` | an unfurling fern frond, regrown at each login |
-| `pohutukawa` | a pōhutukawa flower head over its leaves, regrown at each login |
-| `sky` | the real sky over you right now: a 180° view from the horizon, facing a random compass point, with the brightest stars named |
-| `moon` | tonight's phase as seen from where you are, and the next full or new moon |
-| `year` | a dot for every day this year, Auckland's public holidays in gold, today ringed |
-| `gulf` | a window onto the real Hauraki Gulf and Auckland's harbours, a different part each time |
+- `beastie` and `orb`, FreeBSD's own logos, read from the boot loader
+- `koru` and `pohutukawa`, regrown at each login
+- `sky`, the stars over you right now
+- `moon`, tonight's phase and the next full or new moon
+- `year`, a dot for each day, with Auckland's public holidays
+- `gulf`, a different part of the Hauraki Gulf each time
 
-`beastie` and `orb` read their art from the boot loader (`/boot/lua/gfx-*.lua`)
-when masthead runs, so they appear only on FreeBSD. masthead does not copy the
-art. The koru and pōhutukawa are drawn in half blocks with full colour, so they
-need a truecolor terminal.
+The stats are the OS, uptime, load, jail count, memory used and how full each ZFS
+pool is. ZFS cache is not counted as used memory.
 
-## The facts
+![koru](images/koru.svg)
+![pōhutukawa](images/pohutukawa.svg)
+![the sky over Auckland on a winter night](images/sky.svg)
+![moon](images/moon.svg)
+![the year so far](images/year.svg)
+![Hauraki Gulf](images/gulf.svg)
+![FreeBSD orb](images/orb.svg)
 
-Beside the picture, or under it when the terminal is too narrow: the OS and
-version, uptime, load average, the jail count where `jls` exists, memory held by
-programs as a percentage, and how full each ZFS pool is. The ZFS ARC is wired
-memory that ZFS gives back under pressure, so it does not count as used.
-
-A line whose source is missing is left out: a Mac has no pools. masthead needs no
-root and runs in 10 to 20 ms.
+The pictures above are drawn in the posterpole colour scheme at 80 columns,
+with made-up stats.
 
 ## Install
 
@@ -60,34 +34,33 @@ root and runs in 10 to 20 ms.
 go install github.com/jtrotsky/masthead@latest
 ```
 
-It needs Go 1.27 or later and has no dependencies outside the standard library.
-It builds for FreeBSD and macOS.
-
-Then call it from your login profile (`~/.profile`, `~/.zprofile`):
+Add it to `~/.profile` (or `~/.zprofile` on a Mac):
 
 ```sh
 command -v masthead >/dev/null && masthead
 ```
 
+It needs Go 1.27 or later and nothing outside the standard library. It runs on
+FreeBSD and macOS, needs no root and takes 10 to 20 ms. On a Mac the FreeBSD
+logos and pool bars are left out. The koru and pōhutukawa need a terminal with
+truecolor.
+
 ## Settings
 
 | Variable | Effect |
 |---|---|
-| `MASTHEAD_PIECE` | Always show this piece, by name from the table above. |
-| `MASTHEAD_LATLON` | Where you are, for the sky and moon, as `-36.85,174.76` (the default, Auckland). |
-| `NO_COLOR` | Turn colour off ([no-color.org](https://no-color.org)). |
+| `MASTHEAD_PIECE` | Always show one picture, by name |
+| `MASTHEAD_LATLON` | Where you are, for the sky and moon, e.g. `-36.85,174.76` (Auckland, the default) |
+| `NO_COLOR` | No colour |
 
 ## Data
 
-- **Stars:** the 904 stars brighter than magnitude 4.5 in the Yale Bright Star
-  Catalogue, 5th revised edition (Hoffleit and Warren, 1991). `tools/stars.py`
-  makes `stars_data.go` from `bsc5.dat`. Positions are J2000. The roughly 0.3°
-  of precession since then is ignored.
-- **Coast:** [Natural Earth](https://www.naturalearthdata.com) 10m land and minor
-  islands, which are public domain, rasterised to cells about 1 km square.
-  `tools/gulf.py` makes `gulf_data.go`.
-- **Moon:** phase from the mean synodic month, measured from the new moon of
-  6 January 2000. Good to about half a day.
-- **Holidays:** the Holidays Act 2003 rules, including moving weekend holidays to
-  the Monday. Matariki dates come from the schedule of Te Kāhui o Matariki Public
-  Holiday Act 2022 (2026 to 2030 entered so far).
+- Stars: the Yale Bright Star Catalogue, 5th revised edition, magnitude 4.5 or
+  brighter (904 stars). `tools/stars.py` builds `stars_data.go`.
+- Coast: Natural Earth 10m land and minor islands (public domain), at about 1 km
+  per dot. `tools/gulf.py` builds `gulf_data.go`.
+- Holidays: the Holidays Act 2003, with Matariki dates from the schedule of Te
+  Kāhui o Matariki Public Holiday Act 2022 (2026 to 2030).
+- Moon: worked out from the average lunar month, to within about half a day.
+
+Redraw the pictures with `MASTHEAD_SHOTS=images go test -run TestShots`.

@@ -133,3 +133,26 @@ func TestLayoutFits80x24(t *testing.T) {
 		}
 	}
 }
+
+// The loader sets a colour on one line and relies on it carrying into the next.
+func TestLoaderArtCarriesColour(t *testing.T) {
+	got := loaderArt("graphic = {\n\t\"\\027[31m,  ,\",\n\t\"/(  )\",\n},")
+	if len(got) != 2 || !strings.Contains(got[1], "\033[31m/(") {
+		t.Errorf("second line lost the red: %q", got)
+	}
+}
+
+func TestLuaUnescape(t *testing.T) {
+	for in, want := range map[string]string{`\027[31m`: "\033[31m", `a\\b`: `a\b`, `\\027`: `\027`} {
+		if got := luaUnescape(in); got != want {
+			t.Errorf("luaUnescape(%q) = %q, want %q", in, got, want)
+		}
+	}
+}
+
+func TestObserverRejectsNonsense(t *testing.T) {
+	t.Setenv("MASTHEAD_LATLON", "174.76,-36.85")
+	if lat, _ := observer(); lat != -36.85 {
+		t.Errorf("swapped lat/lon accepted: lat %v", lat)
+	}
+}

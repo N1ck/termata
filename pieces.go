@@ -5,6 +5,7 @@ import (
 	"math/rand/v2"
 	"os"
 	"strings"
+	"time"
 )
 
 // A piece is one picture. ink is a raw SGR colour, used for the facts' labels too,
@@ -183,12 +184,14 @@ func hasFile(path string) func() bool {
 	return func() bool { _, err := os.Stat(path); return err == nil }
 }
 
-// loaderArt pulls the quoted lines out of a gfx-*.lua table and turns the Lua
-// escapes (\027 and \\) into real ones. The first table in the file is the
-// colour one, which is the one wanted.
+// loaderArt pulls the quoted lines out of a gfx-*.lua table and decodes the Lua
+// escapes. The first table in the file is the colour one, which is the one wanted.
+// The loader sets a colour on one line and relies on it carrying into the next, so
+// each line here starts with the colour the last one ended in.
 func loaderArt(src string) []string {
 	var out []string
 	started := false
+	carry := ""
 	for _, l := range strings.Split(src, "\n") {
 		t := strings.TrimSpace(l)
 		if !strings.HasPrefix(t, `"`) || !strings.HasSuffix(t, `",`) {
@@ -198,15 +201,63 @@ func loaderArt(src string) []string {
 			continue
 		}
 		started = true
-		t = t[1 : len(t)-2]
-		t = strings.ReplaceAll(t, `\027`, "\033")
-		t = strings.ReplaceAll(t, `\\`, `\`)
+		t = luaUnescape(t[1 : len(t)-2])
+		line := carry + t
+		carry = lastSGR(carry, t)
 		if noColour {
-			t = stripSGR(t)
+			line = stripSGR(line)
 		}
-		out = append(out, "  "+t+rst())
+		out = append(out, "  "+line+rst())
 	}
 	return out
+}
+
+// luaUnescape decodes \\ and \ddd (decimal) in one left-to-right pass.
+func luaUnescape(s string) string {
+	var b strings.Builder
+	for i := 0; i < len(s); i++ {
+		if s[i] != '\\' || i+1 >= len(s) {
+			b.WriteByte(s[i])
+			continue
+		}
+		switch c := s[i+1]; {
+		case c == '\\':
+			b.WriteByte('\\')
+			i++
+		case c >= '0' && c <= '9':
+			n, j := 0, i+1
+			for ; j < len(s) && j < i+4 && s[j] >= '0' && s[j] <= '9'; j++ {
+				n = n*10 + int(s[j]-'0')
+			}
+			b.WriteByte(byte(n))
+			i = j - 1
+		default:
+			b.WriteByte(s[i])
+		}
+	}
+	return b.String()
+}
+
+// lastSGR returns the colour in force after s, starting from prev. A reset clears it.
+func lastSGR(prev, s string) string {
+	cur := prev
+	for i := 0; i < len(s); i++ {
+		if s[i] != '\033' {
+			continue
+		}
+		j := strings.IndexByte(s[i:], 'm')
+		if j < 0 {
+			break
+		}
+		seq := s[i : i+j+1]
+		if seq == "\033[m" || seq == "\033[0m" {
+			cur = ""
+		} else {
+			cur = seq
+		}
+		i += j
+	}
+	return cur
 }
 
 func stripSGR(s string) string {
@@ -239,3 +290,6 @@ func drawBeastie(*rand.Rand) []string { return readArt(beastiePath) }
 
 // The orb file holds an ASCII image and a framebuffer one; loaderArt takes the first.
 func drawOrb(*rand.Rand) []string { return readArt(orbPath) }
+
+// clock is the time the pieces draw for. Tests set it to fix the sky and the year.
+var clock = time.Now

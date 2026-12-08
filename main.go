@@ -52,12 +52,31 @@ func rgb(h string) (int, int, int) {
 	return int(x >> 16), int(x >> 8 & 255), int(x & 255)
 }
 
+// deadline bounds every command masthead runs, together. A login must never wait
+// on a hung pool: zpool can block in the kernel when a pool is suspended, and such a
+// process cannot always be killed, so run gives up on it rather than waiting.
+var deadline = time.Now().Add(800 * time.Millisecond)
+
 func run(name string, args ...string) string {
-	out, err := exec.Command(name, args...).Output()
-	if err != nil {
+	left := time.Until(deadline)
+	if left <= 0 {
 		return ""
 	}
-	return strings.TrimSpace(string(out))
+	done := make(chan string, 1)
+	go func() {
+		out, err := exec.Command(name, args...).Output()
+		if err != nil {
+			done <- ""
+			return
+		}
+		done <- strings.TrimSpace(string(out))
+	}()
+	select {
+	case s := <-done:
+		return s
+	case <-time.After(left):
+		return ""
+	}
 }
 
 func sysctl(key string) string { return run("sysctl", "-n", key) }
@@ -140,7 +159,14 @@ type info struct {
 func facts(ink string) info {
 	host, _ := os.Hostname()
 	host, _, _ = strings.Cut(host, ".")
-	lab := func(s string) string { return ink + fmt.Sprintf("%-8s", s) + rst() }
+	pools := strings.Split(run("zpool", "list", "-Hp", "-o", "name,size,alloc"), "\n")
+	labW := 8 // labels line up, and a long pool name widens them all
+	for _, l := range pools {
+		if f := strings.Fields(l); len(f) == 3 {
+			labW = max(labW, len(f[0])+1)
+		}
+	}
+	lab := func(s string) string { return ink + fmt.Sprintf("%-*s", labW, s) + rst() }
 	in := info{host: ink + sgr("\033[1m") + host + rst()}
 
 	if runtime.GOOS == "darwin" {
@@ -159,13 +185,13 @@ func facts(ink string) info {
 	}
 
 	const w = 16
-	// Memory held by programs. The ZFS ARC is wired memory that ZFS gives back under
-	// pressure, so it is not counted as used. FreeBSD only.
+	// Memory held by programs: everything but free and inactive pages, less the ZFS
+	// ARC, which ZFS gives back under pressure. Laundry (dirty pages waiting for swap)
+	// is still held, so it counts as used. FreeBSD only.
 	if runtime.GOOS == "freebsd" {
 		page := sysctlInt("hw.pagesize")
 		total := sysctlInt("vm.stats.vm.v_page_count") * page
-		free := (sysctlInt("vm.stats.vm.v_free_count") + sysctlInt("vm.stats.vm.v_inactive_count") +
-			sysctlInt("vm.stats.vm.v_laundry_count")) * page
+		free := (sysctlInt("vm.stats.vm.v_free_count") + sysctlInt("vm.stats.vm.v_inactive_count")) * page
 		arc := sysctlInt("kstat.zfs.misc.arcstats.size")
 		if total > 0 {
 			f := (total - free - arc) / total
@@ -173,7 +199,7 @@ func facts(ink string) info {
 		}
 	}
 	// Every pool, in zpool's (alphabetical) order.
-	for _, line := range strings.Split(run("zpool", "list", "-Hp", "-o", "name,size,alloc"), "\n") {
+	for _, line := range pools {
 		f := strings.Fields(line)
 		if len(f) != 3 {
 			continue
@@ -236,6 +262,9 @@ func layout(art []string, in info, cols int) []string {
 	cols = min(cols, stdCols)
 	col := in.column()
 	aw := width(art)
+	if aw > cols { // too narrow for the picture: facts only
+		return indent(col)
+	}
 	if aw+gap+width(col) > cols {
 		return append(append(append([]string{}, art...), ""), in.strip()...)
 	}

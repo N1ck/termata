@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"math"
 	"math/rand/v2"
 	"os"
@@ -38,7 +37,7 @@ func observer() (lat, lon float64) {
 		a, b, ok := strings.Cut(v, ",")
 		la, e1 := strconv.ParseFloat(strings.TrimSpace(a), 64)
 		lo, e2 := strconv.ParseFloat(strings.TrimSpace(b), 64)
-		if ok && e1 == nil && e2 == nil {
+		if ok && e1 == nil && e2 == nil && math.Abs(la) <= 90 && math.Abs(lo) <= 180 {
 			lat, lon = la, lo
 		}
 	}
@@ -81,7 +80,7 @@ func sunRADec(t time.Time) (ra, dec float64) {
 // panorama from the horizon to 66 degrees up, facing a random compass point.
 func drawSky(r *rand.Rand) []string {
 	const w, h = 39, 11 // 180/38 deg per column, 6 deg per row, up to 66
-	now := time.Now()
+	now := clock()
 	lat, lon := observer()
 	faces := []struct {
 		name string
@@ -168,15 +167,16 @@ func drawSky(r *rand.Rand) []string {
 	if matariki {
 		names = append(names, "Matariki")
 	}
-	cap := fmt.Sprintf("  %sthe sky over you at %s, facing %s", dim(), now.Format("15:04"), face.name)
-	if sra, sdec := sunRADec(now); true {
-		if sa, _ := altAz(sra, sdec, lat, lon, now); sa > -6 {
-			cap += " · the sun is up, so these are hidden"
-		}
+	cap := now.Format("15:04") + " · facing " + face.name
+	sra, sdec := sunRADec(now)
+	switch sa, _ := altAz(sra, sdec, lat, lon, now); {
+	case sa > 0:
+		cap += " · daylight"
+	case sa > -6:
+		cap += " · twilight"
 	}
-	out = append(out, cap+rst())
 	if len(names) > 0 {
-		out = append(out, "  "+dim()+"brightest: "+strings.Join(names, ", ")+rst())
+		cap += " · " + strings.Join(names, ", ")
 	}
-	return out
+	return append(out, "  "+dim()+cap+rst())
 }
