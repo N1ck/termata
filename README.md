@@ -1,18 +1,17 @@
-# masthead
+# termata
 
-masthead prints a picture and the machine's stats when you log in. The picture
-changes each time.
+termata prints a rotation of Waitematā / OS themed banners & sysinfo when you log in. Based on archey / bsdinfo, it works best on FreeBSD right now as it prints zfs info, can adapt it to work better on MacOS & Linux in future.
 
-![FreeBSD's beastie with the stats beside it](images/beastie.svg)
+![Hauraki Gulf terminal prompt](images/gulf.svg)
 
 There are eight pictures:
 
-- `beastie` and `orb`, FreeBSD's own logos, read from the boot loader
 - `koru` and `pohutukawa`, regrown at each login
 - `sky`, the stars over you right now
 - `moon`, tonight's phase and the next full or new moon
 - `year`, a dot for each day, with Auckland's public holidays
 - `gulf`, a different part of the Hauraki Gulf each time
+- `beastie` and `orb`, FreeBSD's own logos, read from the boot loader
 
 The stats are the OS, uptime, load, jail count, memory used and how full each ZFS
 pool is. ZFS cache is not counted as used memory.
