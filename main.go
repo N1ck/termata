@@ -13,7 +13,9 @@ import (
 	"math/rand/v2"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"runtime"
+	"sort"
 	"strconv"
 	"strings"
 	"syscall"
@@ -198,7 +200,12 @@ func facts(ink string) info {
 			in.bars = append(in.bars, lab("memory")+bar(f, w, ink)+fmt.Sprintf(" %3.0f%%", 100*max(0, min(1, f))))
 		}
 	}
-	// Every pool, in zpool's (alphabetical) order.
+	// Every pool, smallest first.
+	type pool struct {
+		name        string
+		size, alloc float64
+	}
+	var ps []pool
 	for _, line := range pools {
 		f := strings.Fields(line)
 		if len(f) != 3 {
@@ -207,8 +214,12 @@ func facts(ink string) info {
 		size, _ := strconv.ParseFloat(f[1], 64)
 		alloc, _ := strconv.ParseFloat(f[2], 64)
 		if size > 0 {
-			in.bars = append(in.bars, lab(f[0])+bar(alloc/size, w, ink)+fmt.Sprintf(" %3.0f%%", 100*alloc/size))
+			ps = append(ps, pool{f[0], size, alloc})
 		}
+	}
+	sort.Slice(ps, func(i, j int) bool { return ps[i].size < ps[j].size })
+	for _, p := range ps {
+		in.bars = append(in.bars, lab(p.name)+bar(p.alloc/p.size, w, ink)+fmt.Sprintf(" %3.0f%%", 100*p.alloc/p.size))
 	}
 	return in
 }
@@ -297,4 +308,25 @@ func main() {
 		fmt.Println(strings.TrimRight(l, " "))
 	}
 	fmt.Println()
+	saveInk(p.ink)
+}
+
+// saveInk writes the picture's colour as SGR parameters (such as "31" or
+// "38;2;127;178;74") to ~/.cache/masthead/ink, so the shell prompt can match the
+// picture. A failure to write is ignored: the prompt keeps its default.
+func saveInk(ink string) {
+	dir := os.Getenv("XDG_CACHE_HOME")
+	if dir == "" {
+		home, err := os.UserHomeDir()
+		if err != nil {
+			return
+		}
+		dir = filepath.Join(home, ".cache")
+	}
+	dir = filepath.Join(dir, "masthead")
+	if os.MkdirAll(dir, 0o755) != nil {
+		return
+	}
+	code := strings.TrimSuffix(strings.TrimPrefix(ink, "\033["), "m")
+	os.WriteFile(filepath.Join(dir, "ink"), []byte(code+"\n"), 0o644)
 }

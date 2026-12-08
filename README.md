@@ -45,6 +45,15 @@ FreeBSD and macOS, needs no root and takes 10 to 20 ms. On a Mac the FreeBSD
 logos and pool bars are left out. The koru and pōhutukawa need a terminal with
 truecolor.
 
+masthead saves the picture's colour to `~/.cache/masthead/ink`, so the prompt can
+match it. For `/bin/sh`, in `~/.shrc`:
+
+```sh
+_e=$(printf '\033'); _ink=33
+[ -r ~/.cache/masthead/ink ] && read -r _ink < ~/.cache/masthead/ink
+PS1="\[${_e}[${_ink}m\]\h\[${_e}[0m\] \w \[${_e}[${_ink}m\]›\[${_e}[0m\] "
+```
+
 ## Settings
 
 | Variable | Effect |
