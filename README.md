@@ -11,8 +11,8 @@ There are nine pictures:
 - `moon`, tonight's phase and the next full or new moon
 - `year`, a dot for each day, with Auckland's public holidays
 - `gulf`, a different part of the Hauraki Gulf each time
-- `gecko`, a Northland green gecko (*Naultinus grayii*) on a mānuka twig, with
-  new markings each time
+- `gecko`, a close-up of a Northland green gecko (*Naultinus grayii*), with a
+  white lip stripe and spots along its back and flank
 - `beastie` and `orb`, FreeBSD's own logos, read from the boot loader
 
 The stats are the OS, uptime, load, jail count, memory used and how full each ZFS
@@ -24,7 +24,7 @@ pool is. ZFS cache is not counted as used memory.
 ![moon](images/moon.svg)
 ![the year so far](images/year.svg)
 ![Hauraki Gulf](images/gulf.svg)
-![Northland green gecko](images/gecko.svg)
+![A right-facing Northland green gecko with a copper eye and white markings, gripping a branch](images/gecko.svg)
 ![FreeBSD orb](images/orb.svg)
 
 The pictures above are drawn in the posterpole colour scheme at 80 columns,
@@ -76,6 +76,8 @@ The `termata` function recolours the prompt when you run it by hand.
   brighter (904 stars). `tools/stars.py` builds `stars_data.go`.
 - Coast: Natural Earth 10m land and minor islands (public domain), at about 1 km
   per dot. `tools/gulf.py` builds `gulf_data.go`.
+- Gecko: each pixel in `art/gecko.png` is one terminal dot. The colours follow
+  the [Northland green gecko species account](https://www.reptiles.org.nz/herpetofauna/native/naultinus-grayii).
 - Holidays: the Holidays Act 2003, with Matariki dates from the schedule of Te
   Kāhui o Matariki Public Holiday Act 2022 (2026 to 2030).
 - Moon: worked out from the average lunar month, to within about half a day.

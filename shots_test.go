@@ -86,6 +86,21 @@ func parse(lines []string) [][]cell {
 	return rows
 }
 
+func TestGeckoShowsBarkBetweenToes(t *testing.T) {
+	saved := noColour
+	noColour = false
+	defer func() { noColour = saved }()
+
+	for _, row := range parse(drawGecko(rand.New(rand.NewPCG(15, 3)))) {
+		for _, c := range row {
+			if c.bg == "#40332b" && c.ch > '⠀' && c.ch < '⣿' {
+				return
+			}
+		}
+	}
+	t.Fatal("no partial toe dots over the bark background")
+}
+
 // svg draws the cells. Blocks, dots and rules become shapes, so the pictures do
 // not depend on the reader's fonts; the rest is text.
 func svg(rows [][]cell) string {
@@ -98,6 +113,7 @@ func svg(rows [][]cell) string {
 	rect := func(x, y, rw, rh float64, col string) {
 		fmt.Fprintf(&b, `<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>`+"\n", x, y, rw+0.3, rh+0.3, col)
 	}
+	var brailleDefined [256]bool
 	for r, row := range rows {
 		y := pad + float64(r)*cellH
 		for c, ce := range row {
@@ -119,6 +135,21 @@ func svg(rows [][]cell) string {
 				fmt.Fprintf(&b, `<circle cx="%.1f" cy="%.1f" r="3.6" fill="%s"/>`+"\n", x+cellW/2, y+cellH/2, ce.fg)
 			case ce.ch == '·':
 				fmt.Fprintf(&b, `<circle cx="%.1f" cy="%.1f" r="1.2" fill="%s"/>`+"\n", x+cellW/2, y+cellH/2, ce.fg)
+			case ce.ch >= '⠁' && ce.ch <= '⣿':
+				mask := ce.ch - 0x2800
+				if !brailleDefined[mask] {
+					fmt.Fprintf(&b, `<defs><g id="dots%d">`, mask)
+					for dy, pair := range brailleBits {
+						for dx, bit := range pair {
+							if mask&bit != 0 {
+								fmt.Fprintf(&b, `<circle cx="%.2f" cy="%.2f" r="1.45"/>`, (float64(dx)+0.5)*cellW/2, (float64(dy)+0.5)*cellH/4)
+							}
+						}
+					}
+					b.WriteString("</g></defs>\n")
+					brailleDefined[mask] = true
+				}
+				fmt.Fprintf(&b, `<use href="#dots%d" x="%.1f" y="%.1f" fill="%s"/>`+"\n", mask, x, y, ce.fg)
 			case ce.ch == '◉':
 				fmt.Fprintf(&b, `<circle cx="%.1f" cy="%.1f" r="3.4" fill="none" stroke="%s" stroke-width="1.4"/>`+"\n", x+cellW/2, y+cellH/2, ce.fg)
 			case ce.ch == '─':
