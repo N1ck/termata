@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"image"
 	"image/png"
-	"math/bits"
 	"math/rand/v2"
 	"testing"
 )
@@ -73,14 +72,14 @@ func TestGeckoShowsBarkBetweenToes(t *testing.T) {
 					}
 				}
 			}
-			if toe == 0 || bits.OnesCount8(uint8(bark)) < 5 {
+			if toe == 0 || bark == 0 {
 				continue
 			}
 			shared++
 			cell := rows[y/4][2+x/2]
 			dots := cell.ch - 0x2800
-			if cell.bg != "" || dots&toe != toe || dots&bark == 0 {
-				t.Fatalf("at (%d,%d), want toe and grain dots on the terminal background, got %+v", x, y, cell)
+			if cell.bg != "" || dots != toe|bark {
+				t.Fatalf("at (%d,%d), want all toe and bark dots on the terminal background, got %+v", x, y, cell)
 			}
 		}
 	}

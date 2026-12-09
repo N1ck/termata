@@ -82,14 +82,11 @@ func drawGecko(r *rand.Rand) []string {
 			style := inks[ink]
 			if !noColour && bark != 0 && footInk != 0 {
 				// A Braille cell has one ink for all eight dots.
-				toes := mask &^ bark
-				grain := bark & ('⢕' - 0x2800)
-				mask = toes | grain
 				woodInk := barkShadow
 				if count[barkGrain] > count[barkShadow] {
 					woodInk = barkGrain
 				}
-				fraction := float64(bits.OnesCount8(uint8(grain))) / float64(bits.OnesCount8(uint8(mask)))
+				fraction := float64(bits.OnesCount8(uint8(bark))) / float64(bits.OnesCount8(uint8(mask)))
 				style = hexFG(mix(colours[footInk], colours[woodInk], fraction))
 			}
 			glyph := rune(0x2800) + mask
