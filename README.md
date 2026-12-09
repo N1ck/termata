@@ -45,7 +45,7 @@ command -v termata >/dev/null && termata
 It needs Go 1.27 or later and nothing outside the standard library. It runs on
 FreeBSD and macOS, needs no root and takes 10 to 20 ms. On a Mac the FreeBSD
 logos and pool bars are left out. The koru and pōhutukawa need a terminal with
-truecolor.
+truecolor. The gecko uses Unicode Braille characters for its dots.
 
 termata saves the picture's colour to `~/.cache/termata/ink`, so the prompt can
 match it. For `/bin/sh`, in `~/.shrc`:
@@ -76,8 +76,9 @@ The `termata` function recolours the prompt when you run it by hand.
   brighter (904 stars). `tools/stars.py` builds `stars_data.go`.
 - Coast: Natural Earth 10m land and minor islands (public domain), at about 1 km
   per dot. `tools/gulf.py` builds `gulf_data.go`.
-- Gecko: each pixel in `art/gecko.png` is one terminal dot. Two shades of green
-  mark where spots can grow along the back and flank. The colours follow
+- Gecko: each pixel in `art/gecko.png` is one terminal dot. Palette entries 13
+  and 14 mark where spots can grow. They share their colours with the plain
+  greens, so preserve their indices when editing the image. The colours follow
   the [Northland green gecko species account](https://www.reptiles.org.nz/herpetofauna/native/naultinus-grayii).
 - Holidays: the Holidays Act 2003, with Matariki dates from the schedule of Te
   Kāhui o Matariki Public Holiday Act 2022 (2026 to 2030).

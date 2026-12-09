@@ -167,6 +167,9 @@ func TestShots(t *testing.T) {
 	if dir == "" {
 		t.Skip("set TERMATA_SHOTS to an output folder to draw the README pictures")
 	}
+	saved := noColour
+	noColour = false
+	t.Cleanup(func() { noColour = saved })
 	// a clear winter night in Auckland
 	clock = func() time.Time { return time.Date(2026, 6, 21, 21, 30, 0, 0, time.FixedZone("NZST", 12*3600)) }
 	defer func() { clock = time.Now }()
