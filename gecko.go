@@ -79,6 +79,9 @@ func drawGecko(r *rand.Rand) []string {
 				}
 			}
 
+			if count[geckoWhite] >= 3 && count[flankGreen]+count[flankShade] > 0 {
+				ink = geckoWhite
+			}
 			style := inks[ink]
 			if !noColour && bark != 0 && footInk != 0 {
 				// A Braille cell has one ink for all eight dots.

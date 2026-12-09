@@ -8,6 +8,13 @@ import (
 	"testing"
 )
 
+func TestGeckoFitsLoginBanner(t *testing.T) {
+	art := drawGecko(rand.New(rand.NewPCG(15, 3)))
+	if w, h := width(art), len(art); w != 42 || h != 9 {
+		t.Fatalf("gecko is %d columns by %d rows, want 42 by 9", w, h)
+	}
+}
+
 func TestGeckoFlankPatterns(t *testing.T) {
 	picture, err := png.Decode(bytes.NewReader(geckoPNG))
 	if err != nil {

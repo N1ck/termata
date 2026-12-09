@@ -8,48 +8,37 @@ import (
 // # is the pale centre of a marking and + is its rim.
 var geckoBlotches = [][]string{
 	{
-		".........++++...",
-		".++++...++##++..",
-		"+####++++#####++",
-		"+##############+",
-		".++##########++.",
-		"...++++####++...",
-		"......++###+....",
-		"........+++.....",
+		".++..++.",
+		"+##++##+",
+		"+######+",
+		".++##++.",
+		"...++...",
 	},
 	{
-		"...++++....",
-		".++####++..",
-		"+########+.",
-		"+#########+",
-		".+#######+.",
-		"..++###++..",
-		"...+###+...",
-		"....+++....",
+		"..++..",
+		".+##+.",
+		"+####+",
+		".+###+",
+		"...++.",
 	},
 	{
-		".++++.........",
-		"+####++..++++.",
-		"+######++####+",
-		"+############+",
-		".++#########+.",
-		"...++++.++##+.",
-		"..........++..",
-	},
-	{
-		"...++..",
-		".++##+.",
+		".++..++",
 		"+#####+",
-		"+#####+",
-		".+###+.",
-		"..+++..",
+		"++####+",
+		"...+++.",
+	},
+	{
+		".++.",
+		"+##+",
+		".+#+",
+		"..+.",
 	},
 }
 
 var geckoFlecks = [][]string{
-	{"##.", "###", ".#."},
-	{".##.", "####", ".###"},
-	{".##", "###", "##.", ".#."},
+	{"##", "#."},
+	{".#", "##"},
+	{"##", "##", ".#"},
 }
 
 func paintGeckoMarkings(sprite *image.Paletted, r *rand.Rand) {
@@ -70,16 +59,16 @@ func paintGeckoMarkings(sprite *image.Paletted, r *rand.Rand) {
 		rim          uint8
 		shapes       [][]string
 	}{
-		{3 + r.IntN(3), 4, rim, geckoBlotches},
-		{4 + r.IntN(3), 13, 0, geckoBlotches},
-		{3 + r.IntN(4), 20, 0, geckoFlecks},
+		{3 + r.IntN(3), 2, rim, geckoBlotches},
+		{4 + r.IntN(3), 7, 0, geckoBlotches},
+		{3 + r.IntN(4), 11, 0, geckoFlecks},
 	} {
 		count := min(band.count, len(back))
 		for i := 0; i < count; i++ {
 			start, end := i*len(back)/count, (i+1)*len(back)/count
 			margin := (end - start) / 5
 			centre := back[start+margin+r.IntN(end-start-2*margin)]
-			centre.Y += band.depth + r.IntN(5) - 2
+			centre.Y += band.depth + r.IntN(3) - 1
 			shape := band.shapes[r.IntN(len(band.shapes))]
 			paintGeckoSpot(sprite, centre, shape, band.rim, r.IntN(2) == 0)
 		}
