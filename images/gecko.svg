@@ -673,15 +673,10 @@
 <circle cx="668.5" cy="205.0" r="1.2" fill="#a5a59c"/>
 <circle cx="686.5" cy="205.0" r="1.2" fill="#a5a59c"/>
 <circle cx="704.5" cy="205.0" r="1.2" fill="#a5a59c"/>
-<rect x="34.0" y="214.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="34.0" y="214.0" fill="#9d8567"/>
-<rect x="43.0" y="214.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="43.0" y="214.0" fill="#9d8567"/>
-<rect x="52.0" y="214.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="52.0" y="214.0" fill="#9d8567"/>
-<rect x="61.0" y="214.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="61.0" y="214.0" fill="#9d8567"/>
-<rect x="70.0" y="214.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="70.0" y="214.0" fill="#644e41"/>
 <use href="#dots246" x="79.0" y="214.0" fill="#9d8567"/>
 <use href="#dots246" x="88.0" y="214.0" fill="#9d8567"/>
@@ -727,37 +722,21 @@
 <circle cx="668.5" cy="223.0" r="1.2" fill="#a5a59c"/>
 <circle cx="686.5" cy="223.0" r="1.2" fill="#a5a59c"/>
 <circle cx="704.5" cy="223.0" r="1.2" fill="#a5a59c"/>
-<rect x="34.0" y="232.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="34.0" y="232.0" fill="#644e41"/>
-<rect x="43.0" y="232.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="43.0" y="232.0" fill="#644e41"/>
-<rect x="52.0" y="232.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="52.0" y="232.0" fill="#644e41"/>
-<rect x="61.0" y="232.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="61.0" y="232.0" fill="#644e41"/>
-<rect x="70.0" y="232.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="70.0" y="232.0" fill="#644e41"/>
-<rect x="79.0" y="232.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="79.0" y="232.0" fill="#644e41"/>
-<rect x="88.0" y="232.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="88.0" y="232.0" fill="#644e41"/>
-<rect x="97.0" y="232.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="97.0" y="232.0" fill="#9d8567"/>
-<rect x="106.0" y="232.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="106.0" y="232.0" fill="#644e41"/>
-<rect x="115.0" y="232.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="115.0" y="232.0" fill="#644e41"/>
-<rect x="124.0" y="232.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="124.0" y="232.0" fill="#644e41"/>
-<rect x="133.0" y="232.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="133.0" y="232.0" fill="#644e41"/>
-<rect x="142.0" y="232.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="142.0" y="232.0" fill="#644e41"/>
-<rect x="151.0" y="232.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="151.0" y="232.0" fill="#644e41"/>
-<rect x="160.0" y="232.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="160.0" y="232.0" fill="#9d8567"/>
-<rect x="169.0" y="232.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="169.0" y="232.0" fill="#9d8567"/>
 <use href="#dots246" x="178.0" y="232.0" fill="#9d8567"/>
 <use href="#dots230" x="187.0" y="232.0" fill="#9d8567"/>
@@ -801,39 +780,22 @@
 <use href="#dots27" x="70.0" y="250.0" fill="#644e41"/>
 <use href="#dots63" x="79.0" y="250.0" fill="#644e41"/>
 <use href="#dots63" x="88.0" y="250.0" fill="#644e41"/>
-<rect x="97.0" y="250.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="97.0" y="250.0" fill="#644e41"/>
-<rect x="106.0" y="250.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="106.0" y="250.0" fill="#644e41"/>
-<rect x="115.0" y="250.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="115.0" y="250.0" fill="#644e41"/>
-<rect x="124.0" y="250.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="124.0" y="250.0" fill="#644e41"/>
-<rect x="133.0" y="250.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="133.0" y="250.0" fill="#644e41"/>
-<rect x="142.0" y="250.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="142.0" y="250.0" fill="#644e41"/>
-<rect x="151.0" y="250.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="151.0" y="250.0" fill="#644e41"/>
-<rect x="160.0" y="250.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="160.0" y="250.0" fill="#644e41"/>
-<rect x="169.0" y="250.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="169.0" y="250.0" fill="#644e41"/>
-<rect x="178.0" y="250.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="178.0" y="250.0" fill="#644e41"/>
-<rect x="187.0" y="250.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="187.0" y="250.0" fill="#9d8567"/>
-<rect x="196.0" y="250.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="196.0" y="250.0" fill="#644e41"/>
-<rect x="205.0" y="250.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="205.0" y="250.0" fill="#9d8567"/>
-<rect x="214.0" y="250.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="214.0" y="250.0" fill="#9d8567"/>
-<rect x="223.0" y="250.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="223.0" y="250.0" fill="#9d8567"/>
-<rect x="232.0" y="250.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="232.0" y="250.0" fill="#9d8567"/>
-<rect x="241.0" y="250.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="241.0" y="250.0" fill="#9d8567"/>
 <use href="#dots246" x="250.0" y="250.0" fill="#9d8567"/>
 <use href="#dots246" x="259.0" y="250.0" fill="#9d8567"/>
@@ -848,9 +810,8 @@
 <use href="#dots228" x="340.0" y="250.0" fill="#9d8567"/>
 <use href="#dots228" x="349.0" y="250.0" fill="#9d8567"/>
 <use href="#dots228" x="358.0" y="250.0" fill="#9d8567"/>
-<defs><g id="dots236"><circle cx="6.75" cy="2.25" r="1.45"/><circle cx="2.25" cy="11.25" r="1.45"/><circle cx="6.75" cy="11.25" r="1.45"/><circle cx="2.25" cy="15.75" r="1.45"/><circle cx="6.75" cy="15.75" r="1.45"/></g></defs>
-<use href="#dots236" x="367.0" y="250.0" fill="#9d8567"/>
-<rect x="376.0" y="250.0" width="9.3" height="18.3" fill="#40332b"/>
+<defs><g id="dots140"><circle cx="6.75" cy="2.25" r="1.45"/><circle cx="2.25" cy="11.25" r="1.45"/><circle cx="6.75" cy="15.75" r="1.45"/></g></defs>
+<use href="#dots140" x="367.0" y="250.0" fill="#92985c"/>
 <use href="#dots191" x="376.0" y="250.0" fill="#7bbd46"/>
 <use href="#dots255" x="385.0" y="250.0" fill="#7bbd46"/>
 <use href="#dots247" x="394.0" y="250.0" fill="#7bbd46"/>
@@ -885,74 +846,41 @@
 <use href="#dots63" x="142.0" y="268.0" fill="#644e41"/>
 <use href="#dots63" x="151.0" y="268.0" fill="#644e41"/>
 <use href="#dots191" x="160.0" y="268.0" fill="#644e41"/>
-<rect x="169.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="169.0" y="268.0" fill="#644e41"/>
-<rect x="178.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="178.0" y="268.0" fill="#644e41"/>
-<rect x="187.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="187.0" y="268.0" fill="#644e41"/>
-<rect x="196.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="196.0" y="268.0" fill="#644e41"/>
-<rect x="205.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="205.0" y="268.0" fill="#644e41"/>
-<rect x="214.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="214.0" y="268.0" fill="#644e41"/>
-<rect x="223.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="223.0" y="268.0" fill="#644e41"/>
-<rect x="232.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="232.0" y="268.0" fill="#644e41"/>
-<rect x="241.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="241.0" y="268.0" fill="#644e41"/>
-<rect x="250.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="250.0" y="268.0" fill="#644e41"/>
-<rect x="259.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="259.0" y="268.0" fill="#644e41"/>
-<rect x="268.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="268.0" y="268.0" fill="#644e41"/>
-<rect x="277.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="277.0" y="268.0" fill="#644e41"/>
-<rect x="286.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="286.0" y="268.0" fill="#644e41"/>
-<rect x="295.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="295.0" y="268.0" fill="#644e41"/>
-<rect x="304.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="304.0" y="268.0" fill="#644e41"/>
-<rect x="313.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="313.0" y="268.0" fill="#644e41"/>
-<rect x="322.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="322.0" y="268.0" fill="#644e41"/>
-<rect x="331.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="331.0" y="268.0" fill="#644e41"/>
-<rect x="340.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="340.0" y="268.0" fill="#644e41"/>
-<rect x="349.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="349.0" y="268.0" fill="#644e41"/>
-<rect x="358.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="358.0" y="268.0" fill="#644e41"/>
-<rect x="367.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="367.0" y="268.0" fill="#644e41"/>
-<rect x="376.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
-<defs><g id="dots176"><circle cx="6.75" cy="6.75" r="1.45"/><circle cx="6.75" cy="11.25" r="1.45"/><circle cx="6.75" cy="15.75" r="1.45"/></g></defs>
-<use href="#dots176" x="376.0" y="268.0" fill="#7bbd46"/>
-<rect x="385.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
-<defs><g id="dots79"><circle cx="2.25" cy="2.25" r="1.45"/><circle cx="6.75" cy="2.25" r="1.45"/><circle cx="2.25" cy="6.75" r="1.45"/><circle cx="2.25" cy="11.25" r="1.45"/><circle cx="2.25" cy="15.75" r="1.45"/></g></defs>
-<use href="#dots79" x="385.0" y="268.0" fill="#7bbd46"/>
-<rect x="394.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
-<use href="#dots25" x="394.0" y="268.0" fill="#7bbd46"/>
-<rect x="403.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
-<use href="#dots187" x="403.0" y="268.0" fill="#7bbd46"/>
-<rect x="412.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
-<use href="#dots63" x="412.0" y="268.0" fill="#7bbd46"/>
-<use href="#dots255" x="421.0" y="268.0" fill="#a2cf52"/>
-<rect x="430.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
-<defs><g id="dots119"><circle cx="2.25" cy="2.25" r="1.45"/><circle cx="2.25" cy="6.75" r="1.45"/><circle cx="6.75" cy="6.75" r="1.45"/><circle cx="2.25" cy="11.25" r="1.45"/><circle cx="6.75" cy="11.25" r="1.45"/><circle cx="2.25" cy="15.75" r="1.45"/></g></defs>
-<use href="#dots119" x="430.0" y="268.0" fill="#bedc69"/>
-<rect x="439.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
-<defs><g id="dots190"><circle cx="6.75" cy="2.25" r="1.45"/><circle cx="2.25" cy="6.75" r="1.45"/><circle cx="6.75" cy="6.75" r="1.45"/><circle cx="2.25" cy="11.25" r="1.45"/><circle cx="6.75" cy="11.25" r="1.45"/><circle cx="6.75" cy="15.75" r="1.45"/></g></defs>
-<use href="#dots190" x="439.0" y="268.0" fill="#bedc69"/>
-<rect x="448.0" y="268.0" width="9.3" height="18.3" fill="#40332b"/>
-<use href="#dots253" x="448.0" y="268.0" fill="#bedc69"/>
-<use href="#dots247" x="457.0" y="268.0" fill="#9d8567"/>
+<use href="#dots255" x="376.0" y="268.0" fill="#644e41"/>
+<use href="#dots255" x="385.0" y="268.0" fill="#7bbd46"/>
+<defs><g id="dots157"><circle cx="2.25" cy="2.25" r="1.45"/><circle cx="6.75" cy="2.25" r="1.45"/><circle cx="6.75" cy="6.75" r="1.45"/><circle cx="2.25" cy="11.25" r="1.45"/><circle cx="6.75" cy="15.75" r="1.45"/></g></defs>
+<use href="#dots157" x="394.0" y="268.0" fill="#729144"/>
+<use href="#dots191" x="403.0" y="268.0" fill="#78ad45"/>
+<use href="#dots255" x="412.0" y="268.0" fill="#78af45"/>
+<use href="#dots191" x="421.0" y="268.0" fill="#a2cf52"/>
+<use href="#dots247" x="430.0" y="268.0" fill="#bedc69"/>
+<use href="#dots191" x="439.0" y="268.0" fill="#979f58"/>
+<use href="#dots255" x="448.0" y="268.0" fill="#bedc69"/>
+<defs><g id="dots215"><circle cx="2.25" cy="2.25" r="1.45"/><circle cx="2.25" cy="6.75" r="1.45"/><circle cx="6.75" cy="6.75" r="1.45"/><circle cx="2.25" cy="11.25" r="1.45"/><circle cx="2.25" cy="15.75" r="1.45"/><circle cx="6.75" cy="15.75" r="1.45"/></g></defs>
+<use href="#dots215" x="457.0" y="268.0" fill="#a0aa5d"/>
 <use href="#dots246" x="466.0" y="268.0" fill="#9d8567"/>
 <use href="#dots230" x="475.0" y="268.0" fill="#9d8567"/>
 <use href="#dots228" x="484.0" y="268.0" fill="#9d8567"/>
@@ -990,64 +918,35 @@
 <use href="#dots63" x="268.0" y="286.0" fill="#644e41"/>
 <use href="#dots63" x="277.0" y="286.0" fill="#644e41"/>
 <use href="#dots191" x="286.0" y="286.0" fill="#644e41"/>
-<rect x="295.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="295.0" y="286.0" fill="#644e41"/>
-<rect x="304.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="304.0" y="286.0" fill="#644e41"/>
-<rect x="313.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="313.0" y="286.0" fill="#644e41"/>
-<rect x="322.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="322.0" y="286.0" fill="#644e41"/>
-<rect x="331.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="331.0" y="286.0" fill="#644e41"/>
-<rect x="340.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="340.0" y="286.0" fill="#644e41"/>
-<rect x="349.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="349.0" y="286.0" fill="#644e41"/>
-<rect x="358.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="358.0" y="286.0" fill="#644e41"/>
-<rect x="367.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="367.0" y="286.0" fill="#644e41"/>
-<rect x="376.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
-<use href="#dots8" x="376.0" y="286.0" fill="#7bbd46"/>
-<rect x="385.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
-<defs><g id="dots3"><circle cx="2.25" cy="2.25" r="1.45"/><circle cx="2.25" cy="6.75" r="1.45"/></g></defs>
-<use href="#dots3" x="385.0" y="286.0" fill="#7bbd46"/>
-<rect x="394.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
+<use href="#dots255" x="376.0" y="286.0" fill="#644e41"/>
+<defs><g id="dots159"><circle cx="2.25" cy="2.25" r="1.45"/><circle cx="6.75" cy="2.25" r="1.45"/><circle cx="2.25" cy="6.75" r="1.45"/><circle cx="6.75" cy="6.75" r="1.45"/><circle cx="2.25" cy="11.25" r="1.45"/><circle cx="6.75" cy="15.75" r="1.45"/></g></defs>
+<use href="#dots159" x="385.0" y="286.0" fill="#77ab45"/>
 <use href="#dots255" x="394.0" y="286.0" fill="#644e41"/>
-<rect x="403.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
-<defs><g id="dots184"><circle cx="6.75" cy="2.25" r="1.45"/><circle cx="6.75" cy="6.75" r="1.45"/><circle cx="6.75" cy="11.25" r="1.45"/><circle cx="6.75" cy="15.75" r="1.45"/></g></defs>
-<use href="#dots184" x="403.0" y="286.0" fill="#7bbd46"/>
-<rect x="412.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
-<defs><g id="dots70"><circle cx="2.25" cy="6.75" r="1.45"/><circle cx="2.25" cy="11.25" r="1.45"/><circle cx="2.25" cy="15.75" r="1.45"/></g></defs>
-<use href="#dots70" x="412.0" y="286.0" fill="#7bbd46"/>
-<rect x="421.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
-<use href="#dots8" x="421.0" y="286.0" fill="#a2cf52"/>
-<rect x="430.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
-<use href="#dots187" x="430.0" y="286.0" fill="#a2cf52"/>
-<rect x="439.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
-<use href="#dots198" x="439.0" y="286.0" fill="#a2cf52"/>
-<rect x="448.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
+<use href="#dots255" x="403.0" y="286.0" fill="#644e41"/>
+<use href="#dots255" x="412.0" y="286.0" fill="#7bbd46"/>
+<use href="#dots255" x="421.0" y="286.0" fill="#644e41"/>
+<use href="#dots191" x="430.0" y="286.0" fill="#a2cf52"/>
+<defs><g id="dots213"><circle cx="2.25" cy="2.25" r="1.45"/><circle cx="6.75" cy="6.75" r="1.45"/><circle cx="2.25" cy="11.25" r="1.45"/><circle cx="2.25" cy="15.75" r="1.45"/><circle cx="6.75" cy="15.75" r="1.45"/></g></defs>
+<use href="#dots213" x="439.0" y="286.0" fill="#706844"/>
 <use href="#dots255" x="448.0" y="286.0" fill="#644e41"/>
-<rect x="457.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
-<use href="#dots187" x="457.0" y="286.0" fill="#bedc69"/>
-<rect x="466.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
-<use href="#dots70" x="466.0" y="286.0" fill="#bedc69"/>
-<rect x="475.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
+<use href="#dots159" x="457.0" y="286.0" fill="#a0ad5c"/>
+<use href="#dots247" x="466.0" y="286.0" fill="#a4b35e"/>
 <use href="#dots255" x="475.0" y="286.0" fill="#644e41"/>
-<rect x="484.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="484.0" y="286.0" fill="#644e41"/>
-<rect x="493.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="493.0" y="286.0" fill="#644e41"/>
-<rect x="502.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="502.0" y="286.0" fill="#644e41"/>
-<rect x="511.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="511.0" y="286.0" fill="#644e41"/>
-<rect x="520.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="520.0" y="286.0" fill="#644e41"/>
-<rect x="529.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="529.0" y="286.0" fill="#9d8567"/>
-<rect x="538.0" y="286.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="538.0" y="286.0" fill="#9d8567"/>
 <use href="#dots247" x="547.0" y="286.0" fill="#644e41"/>
 <use href="#dots246" x="556.0" y="286.0" fill="#9d8567"/>
@@ -1089,59 +988,33 @@
 <use href="#dots63" x="385.0" y="304.0" fill="#644e41"/>
 <use href="#dots63" x="394.0" y="304.0" fill="#644e41"/>
 <use href="#dots191" x="403.0" y="304.0" fill="#644e41"/>
-<rect x="412.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
-<use href="#dots27" x="412.0" y="304.0" fill="#7bbd46"/>
-<rect x="421.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
+<use href="#dots157" x="412.0" y="304.0" fill="#729144"/>
 <use href="#dots255" x="421.0" y="304.0" fill="#644e41"/>
-<rect x="430.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="430.0" y="304.0" fill="#644e41"/>
-<rect x="439.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
-<use href="#dots27" x="439.0" y="304.0" fill="#a2cf52"/>
-<rect x="448.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
+<use href="#dots159" x="439.0" y="304.0" fill="#8da44c"/>
 <use href="#dots255" x="448.0" y="304.0" fill="#644e41"/>
-<rect x="457.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="457.0" y="304.0" fill="#644e41"/>
-<rect x="466.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
-<use href="#dots255" x="466.0" y="304.0" fill="#644e41"/>
-<rect x="475.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
+<defs><g id="dots149"><circle cx="2.25" cy="2.25" r="1.45"/><circle cx="6.75" cy="6.75" r="1.45"/><circle cx="2.25" cy="11.25" r="1.45"/><circle cx="6.75" cy="15.75" r="1.45"/></g></defs>
+<use href="#dots149" x="466.0" y="304.0" fill="#746e45"/>
 <use href="#dots255" x="475.0" y="304.0" fill="#644e41"/>
-<rect x="484.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="484.0" y="304.0" fill="#644e41"/>
-<rect x="493.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="493.0" y="304.0" fill="#644e41"/>
-<rect x="502.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="502.0" y="304.0" fill="#644e41"/>
-<rect x="511.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="511.0" y="304.0" fill="#9d8567"/>
-<rect x="520.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="520.0" y="304.0" fill="#644e41"/>
-<rect x="529.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="529.0" y="304.0" fill="#644e41"/>
-<rect x="538.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="538.0" y="304.0" fill="#644e41"/>
-<rect x="547.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="547.0" y="304.0" fill="#644e41"/>
-<rect x="556.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="556.0" y="304.0" fill="#644e41"/>
-<rect x="565.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="565.0" y="304.0" fill="#644e41"/>
-<rect x="574.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="574.0" y="304.0" fill="#644e41"/>
-<rect x="583.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="583.0" y="304.0" fill="#644e41"/>
-<rect x="592.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="592.0" y="304.0" fill="#644e41"/>
-<rect x="601.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="601.0" y="304.0" fill="#644e41"/>
-<rect x="610.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="610.0" y="304.0" fill="#644e41"/>
-<rect x="619.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="619.0" y="304.0" fill="#644e41"/>
-<rect x="628.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="628.0" y="304.0" fill="#9d8567"/>
-<rect x="637.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="637.0" y="304.0" fill="#9d8567"/>
-<rect x="646.0" y="304.0" width="9.3" height="18.3" fill="#40332b"/>
 <use href="#dots255" x="646.0" y="304.0" fill="#9d8567"/>
 <use href="#dots246" x="655.0" y="304.0" fill="#9d8567"/>
 <use href="#dots246" x="664.0" y="304.0" fill="#9d8567"/>

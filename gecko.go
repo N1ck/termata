@@ -7,6 +7,7 @@ import (
 	"image"
 	"image/color"
 	"image/png"
+	"math/bits"
 	"math/rand/v2"
 	"strings"
 )
@@ -34,11 +35,12 @@ func drawGecko(r *rand.Rand) []string {
 	}
 	sprite := picture.(*image.Paletted)
 	paintGeckoMarkings(sprite, r)
-	var inks [256]string
+	var colours, inks [256]string
 	var texture [256]rune
 	for i, swatch := range sprite.Palette {
 		red, green, blue, _ := swatch.RGBA()
-		inks[i] = sgr(fmt.Sprintf("\033[38;2;%d;%d;%dm", red>>8, green>>8, blue>>8))
+		colours[i] = fmt.Sprintf("#%02x%02x%02x", red>>8, green>>8, blue>>8)
+		inks[i] = hexFG(colours[i])
 		texture[i] = 0xff
 		if noColour {
 			switch light := color.GrayModel.Convert(swatch).(color.Gray).Y; {
@@ -49,7 +51,6 @@ func drawGecko(r *rand.Rand) []string {
 			}
 		}
 	}
-	barkBackground := hexBG("#40332b")
 	var lines []string
 	for y := 0; y < sprite.Rect.Dy(); y += 4 {
 		var line strings.Builder
@@ -57,7 +58,7 @@ func drawGecko(r *rand.Rand) []string {
 		lastStyle := ""
 		for x := 0; x < sprite.Rect.Dx(); x += 2 {
 			var count [256]uint8
-			var mask, bark, covered rune
+			var mask, bark rune
 			var ink, footInk uint8
 			for dy, pair := range brailleBits {
 				for dx, bit := range pair {
@@ -65,7 +66,6 @@ func drawGecko(r *rand.Rand) []string {
 					if c == 0 {
 						continue
 					}
-					covered |= bit
 					mask |= bit & texture[c]
 					count[c]++
 					if count[c] > count[ink] {
@@ -80,16 +80,20 @@ func drawGecko(r *rand.Rand) []string {
 			}
 
 			style := inks[ink]
-			if !noColour && bark != 0 && covered == 0xff {
-				// Braille has one foreground colour per cell. The background carries the bark under a toe.
-				if footInk != 0 {
-					mask &^= bark
-					style = inks[footInk]
+			if !noColour && bark != 0 && footInk != 0 {
+				// A Braille cell has one ink for all eight dots.
+				toes := mask &^ bark
+				grain := bark & ('⢕' - 0x2800)
+				mask = toes | grain
+				woodInk := barkShadow
+				if count[barkGrain] > count[barkShadow] {
+					woodInk = barkGrain
 				}
-				style += barkBackground
+				fraction := float64(bits.OnesCount8(uint8(grain))) / float64(bits.OnesCount8(uint8(mask)))
+				style = hexFG(mix(colours[footInk], colours[woodInk], fraction))
 			}
 			glyph := rune(0x2800) + mask
-			if covered == 0 {
+			if ink == 0 {
 				glyph, style = ' ', dim()
 				if x%4 == 0 {
 					glyph = '·'

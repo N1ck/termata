@@ -86,21 +86,6 @@ func parse(lines []string) [][]cell {
 	return rows
 }
 
-func TestGeckoShowsBarkBetweenToes(t *testing.T) {
-	saved := noColour
-	noColour = false
-	defer func() { noColour = saved }()
-
-	for _, row := range parse(drawGecko(rand.New(rand.NewPCG(15, 3)))) {
-		for _, c := range row {
-			if c.bg == "#40332b" && c.ch > '⠀' && c.ch < '⣿' {
-				return
-			}
-		}
-	}
-	t.Fatal("no partial toe dots over the bark background")
-}
-
 // svg draws the cells. Blocks, dots and rules become shapes, so the pictures do
 // not depend on the reader's fonts; the rest is text.
 func svg(rows [][]cell) string {
