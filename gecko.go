@@ -18,11 +18,13 @@ var geckoPNG []byte
 var brailleBits = [4][2]rune{{1, 8}, {2, 16}, {4, 32}, {64, 128}}
 
 const (
-	geckoSkin  = 1
-	barkShadow = 11
-	barkGrain  = 12
-	flankSpotA = 13
-	flankSpotB = 14
+	geckoDarkGreen = 2
+	geckoWhite     = 7
+	geckoGold      = 8
+	barkShadow     = 11
+	barkGrain      = 12
+	flankGreen     = 13
+	flankShade     = 14
 )
 
 func drawGecko(r *rand.Rand) []string {
@@ -31,6 +33,7 @@ func drawGecko(r *rand.Rand) []string {
 		panic(err)
 	}
 	sprite := picture.(*image.Paletted)
+	paintGeckoMarkings(sprite, r)
 	var inks [256]string
 	var texture [256]rune
 	for i, swatch := range sprite.Palette {
@@ -46,9 +49,6 @@ func drawGecko(r *rand.Rand) []string {
 			}
 		}
 	}
-	var hidden [256]bool
-	hidden[flankSpotA], hidden[flankSpotB] = r.IntN(2) == 0, r.IntN(2) == 0
-
 	barkBackground := hexBG("#40332b")
 	var lines []string
 	for y := 0; y < sprite.Rect.Dy(); y += 4 {
@@ -64,9 +64,6 @@ func drawGecko(r *rand.Rand) []string {
 					c := sprite.ColorIndexAt(x+dx, y+dy)
 					if c == 0 {
 						continue
-					}
-					if hidden[c] {
-						c = geckoSkin
 					}
 					covered |= bit
 					mask |= bit & texture[c]
