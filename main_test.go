@@ -151,7 +151,7 @@ func TestLuaUnescape(t *testing.T) {
 }
 
 func TestObserverRejectsNonsense(t *testing.T) {
-	t.Setenv("MASTHEAD_LATLON", "174.76,-36.85")
+	t.Setenv("TERMATA_LATLON", "174.76,-36.85")
 	if lat, _ := observer(); lat != -36.85 {
 		t.Errorf("swapped lat/lon accepted: lat %v", lat)
 	}

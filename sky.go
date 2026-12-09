@@ -33,7 +33,7 @@ const matarikiRA, matarikiDec = 56.75, 24.12
 
 func observer() (lat, lon float64) {
 	lat, lon = -36.85, 174.76 // Auckland
-	if v := os.Getenv("MASTHEAD_LATLON"); v != "" {
+	if v := os.Getenv("TERMATA_LATLON"); v != "" {
 		a, b, ok := strings.Cut(v, ",")
 		la, e1 := strconv.ParseFloat(strings.TrimSpace(a), 64)
 		lo, e2 := strconv.ParseFloat(strings.TrimSpace(b), 64)

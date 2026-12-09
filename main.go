@@ -1,11 +1,11 @@
-// masthead prints one picture at login, picked at random, with the machine's facts
+// termata prints one picture at login, picked at random, with the machine's facts
 // beside it (or below, when the terminal is too narrow). It must be fast, read-only,
 // need no root, and say nothing about a source that is missing: a Mac has no pools
 // and no /boot/lua, and those lines and pieces simply drop out. Standard library only.
 //
-// A piece can be named as the argument (masthead koru) or in MASTHEAD_PIECE; with
+// A piece can be named as the argument (termata koru) or in TERMATA_PIECE; with
 // neither, one is picked at random. The names are in pieces.go.
-// MASTHEAD_LATLON sets the observer for the sky, as "-36.85,174.76" (default Auckland).
+// TERMATA_LATLON sets the observer for the sky, as "-36.85,174.76" (default Auckland).
 // NO_COLOR turns colour off.
 package main
 
@@ -55,7 +55,7 @@ func rgb(h string) (int, int, int) {
 	return int(x >> 16), int(x >> 8 & 255), int(x & 255)
 }
 
-// deadline bounds every command masthead runs, together. A login must never wait
+// deadline bounds every command termata runs, together. A login must never wait
 // on a hung pool: zpool can block in the kernel when a pool is suspended, and such a
 // process cannot always be killed, so run gives up on it rather than waiting.
 var deadline = time.Now().Add(800 * time.Millisecond)
@@ -302,9 +302,9 @@ func indent(lines []string) []string {
 
 func main() {
 	r := rand.New(rand.NewPCG(uint64(time.Now().UnixNano()), 0x6d617374))
-	name := os.Getenv("MASTHEAD_PIECE")
+	name := os.Getenv("TERMATA_PIECE")
 	if len(os.Args) > 1 {
-		name = os.Args[1] // masthead koru
+		name = os.Args[1] // termata koru
 	}
 	p := pick(name, r)
 	art := p.draw(r)
@@ -317,7 +317,7 @@ func main() {
 }
 
 // saveInk writes the picture's colour as SGR parameters (such as "31" or
-// "38;2;127;178;74") to ~/.cache/masthead/ink, so the shell prompt can match the
+// "38;2;127;178;74") to ~/.cache/termata/ink, so the shell prompt can match the
 // picture. A failure to write is ignored: the prompt keeps its default.
 func saveInk(ink string) {
 	dir := os.Getenv("XDG_CACHE_HOME")
@@ -328,7 +328,7 @@ func saveInk(ink string) {
 		}
 		dir = filepath.Join(home, ".cache")
 	}
-	dir = filepath.Join(dir, "masthead")
+	dir = filepath.Join(dir, "termata")
 	if os.MkdirAll(dir, 0o755) != nil {
 		return
 	}

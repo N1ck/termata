@@ -1,3 +1,3 @@
-module github.com/jtrotsky/masthead
+module github.com/jtrotsky/termata
 
 go 1.27

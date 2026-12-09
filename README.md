@@ -4,13 +4,15 @@ termata prints a rotation of Waitematā / OS themed banners & sysinfo when you l
 
 ![Koru (fern) prompt with sysinfo](images/koru.svg)
 
-There are eight pictures:
+There are nine pictures:
 
 - `koru` and `pohutukawa`, regrown at each login
 - `sky`, the stars over you right now
 - `moon`, tonight's phase and the next full or new moon
 - `year`, a dot for each day, with Auckland's public holidays
 - `gulf`, a different part of the Hauraki Gulf each time
+- `gecko`, a Northland green gecko (*Naultinus grayii*) on a mānuka twig, with
+  new markings each time
 - `beastie` and `orb`, FreeBSD's own logos, read from the boot loader
 
 The stats are the OS, uptime, load, jail count, memory used and how full each ZFS
@@ -22,6 +24,7 @@ pool is. ZFS cache is not counted as used memory.
 ![moon](images/moon.svg)
 ![the year so far](images/year.svg)
 ![Hauraki Gulf](images/gulf.svg)
+![Northland green gecko](images/gecko.svg)
 ![FreeBSD orb](images/orb.svg)
 
 The pictures above are drawn in the posterpole colour scheme at 80 columns,
@@ -30,13 +33,13 @@ with made-up stats.
 ## Install
 
 ```sh
-go install github.com/jtrotsky/masthead@latest
+go install github.com/jtrotsky/termata@latest
 ```
 
 Add it to `~/.profile` (or `~/.zprofile` on a Mac):
 
 ```sh
-command -v masthead >/dev/null && masthead
+command -v termata >/dev/null && termata
 ```
 
 It needs Go 1.27 or later and nothing outside the standard library. It runs on
@@ -44,27 +47,27 @@ FreeBSD and macOS, needs no root and takes 10 to 20 ms. On a Mac the FreeBSD
 logos and pool bars are left out. The koru and pōhutukawa need a terminal with
 truecolor.
 
-masthead saves the picture's colour to `~/.cache/masthead/ink`, so the prompt can
+termata saves the picture's colour to `~/.cache/termata/ink`, so the prompt can
 match it. For `/bin/sh`, in `~/.shrc`:
 
 ```sh
 _prompt() {
 	_e=$(printf '\033'); _ink=33
-	[ -r ~/.cache/masthead/ink ] && read -r _ink < ~/.cache/masthead/ink
+	[ -r ~/.cache/termata/ink ] && read -r _ink < ~/.cache/termata/ink
 	PS1="\[${_e}[${_ink}m\]\h\[${_e}[0m\] \w \[${_e}[${_ink}m\]›\[${_e}[0m\] "
 }
 _prompt
-masthead() { command masthead "$@"; _prompt; }
+termata() { command termata "$@"; _prompt; }
 ```
 
-The `masthead` function recolours the prompt when you run it by hand.
+The `termata` function recolours the prompt when you run it by hand.
 
 ## Settings
 
 | Variable | Effect |
 |---|---|
-| `MASTHEAD_PIECE` | Always show one picture, by name. `masthead koru` does the same once. |
-| `MASTHEAD_LATLON` | Where you are, for the sky and moon, e.g. `-36.85,174.76` (Auckland, the default) |
+| `TERMATA_PIECE` | Always show one picture, by name. `termata koru` does the same once. |
+| `TERMATA_LATLON` | Where you are, for the sky and moon, e.g. `-36.85,174.76` (Auckland, the default) |
 | `NO_COLOR` | No colour |
 
 ## Data
@@ -77,4 +80,4 @@ The `masthead` function recolours the prompt when you run it by hand.
   Kāhui o Matariki Public Holiday Act 2022 (2026 to 2030).
 - Moon: worked out from the average lunar month, to within about half a day.
 
-Redraw the pictures with `MASTHEAD_SHOTS=images go test -run TestShots`.
+Redraw the pictures with `TERMATA_SHOTS=images go test -run TestShots`.

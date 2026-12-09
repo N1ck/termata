@@ -33,6 +33,7 @@ var pieces = []piece{
 	{"moon", tc("#d8d4c8"), always, drawMoon},
 	{"year", tc("#d62839"), always, drawYear},
 	{"gulf", tc("#81bb8b"), always, drawGulf},
+	{"gecko", tc("#5fb83a"), always, drawGecko},
 }
 
 // pick returns the named piece if this machine can draw it, else a random one that it can.

@@ -1,10 +1,10 @@
 package main
 
 // TestShots draws each piece to an SVG for the README, as it looks in a terminal
-// with the posterpole colour scheme. It runs only when MASTHEAD_SHOTS names an
+// with the posterpole colour scheme. It runs only when TERMATA_SHOTS names an
 // output folder:
 //
-//	MASTHEAD_SHOTS=images go test -run TestShots
+//	TERMATA_SHOTS=images go test -run TestShots
 //
 // The facts are made up and the clock is fixed, so the pictures do not change
 // from run to run and say nothing about the machine that made them.
@@ -147,9 +147,9 @@ func svg(rows [][]cell) string {
 }
 
 func TestShots(t *testing.T) {
-	dir := os.Getenv("MASTHEAD_SHOTS")
+	dir := os.Getenv("TERMATA_SHOTS")
 	if dir == "" {
-		t.Skip("set MASTHEAD_SHOTS to an output folder to draw the README pictures")
+		t.Skip("set TERMATA_SHOTS to an output folder to draw the README pictures")
 	}
 	// a clear winter night in Auckland
 	clock = func() time.Time { return time.Date(2026, 6, 21, 21, 30, 0, 0, time.FixedZone("NZST", 12*3600)) }
