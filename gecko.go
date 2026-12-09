@@ -79,6 +79,10 @@ func drawGecko(r *rand.Rand) []string {
 				}
 			}
 
+			if ink == 0 {
+				line.WriteByte(' ')
+				continue
+			}
 			if count[geckoWhite] >= 3 && count[flankGreen]+count[flankShade] > 0 {
 				ink = geckoWhite
 			}
@@ -92,18 +96,11 @@ func drawGecko(r *rand.Rand) []string {
 				fraction := float64(bits.OnesCount8(uint8(bark))) / float64(bits.OnesCount8(uint8(mask)))
 				style = hexFG(mix(colours[footInk], colours[woodInk], fraction))
 			}
-			glyph := rune(0x2800) + mask
-			if ink == 0 {
-				glyph, style = ' ', dim()
-				if x%4 == 0 {
-					glyph = '·'
-				}
-			}
 			if lastStyle != style {
 				line.WriteString(rst() + style)
 				lastStyle = style
 			}
-			line.WriteRune(glyph)
+			line.WriteRune(0x2800 + mask)
 		}
 		lines = append(lines, line.String()+rst())
 	}
